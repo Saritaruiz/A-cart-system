@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ subtitle }}</h1>
+
+    <h2>Available products</h2>
+    <ul>
+        {% for key, product in products.items %}
+        <li>
+            Id: {{ key }} - Name: {{ product.name }} - Price: {{ product.price }}
+            <form method="post" action="{% url 'cart_add' key %}">
+                {% csrf_token %}
+                <button type="submit">Add product to cart</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Products in cart</h2>
+    <ul>
+        {% for key, product in cart_products.items %}
+        <li>
+            Id: {{ key }} - Name: {{ product.name }} - Price: {{ product.price }}
+        </li>
+        {% empty %}
+        <li>No products in cart.</li>
+        {% endfor %}
+    </ul>
+
+    <form method="post" action="{% url 'cart_removeAll' %}">
+        {% csrf_token %}
+        <button type="submit">Remove all products from cart</button>
+    </form>
+</body>
+</html>
